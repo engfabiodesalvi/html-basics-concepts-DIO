@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de Cadastro</title>
+</head>
+<body>
+    <h1>Trabalhando com formulários</h1>
+
+    <h2>Tag &lt;form&gt;</h2>
+
+    <form name="signup_get" onsubmit="alert('Enviei o formulario GET')" autocomplete="on" method="get" action="https://meusite.com.br/signup">
+        <h3><b>Exemplo 1: Formulário com <u>method="get"</u>.</b></h3>
+        Nome: <input type="text" name="name" /><br />
+        Idade: <input type="number" name="age" /><br />
+        Senha: <input type="password" name="password" /><br />
+        <button type="submit">Enviar</button>
+    </form>
+    <br />
+    <form name="signup_POST" onsubmit="alert('Enviei o formulario POST')" target="_self" autocomplete="on" method="post" action="#">
+        <h3><b>Exemplo 2: Formulário com <u>method="post"</u>.</b></h3>
+        Nome: <input type="text" name="name" /><br />
+        Idade: <input type="number" name="age" /><br />
+        Senha: <input type="password" name="password" /><br />
+        <button type="submit">Enviar</button>
+    </form>    
+    <br />
+    <form>
+        <h3><b>Exemplo 3: Formulário com exemplos de <u>input</u>.</b></h3>
+        <label>Text: </label><input type="text" /><br />
+        <label>Number: </label><input type="number" min="0" step="5" max="99" /><br />
+        <label>Range: </label><input type="range" min="0" max="100" value="10" /><br />
+        <label>Color: </label><input type="color" /><br />
+        <label>Email: </label><input type="email" /><br />
+        <label>Date: </label><input type="date" /><br />
+        <label>Week: </label><input type="week" /><br />
+        <label>Month: </label><input type="month" /><br />
+        <label>Checkbox: </label><input type="checkbox" /><input type="checkbox" /><br />
+        <label>Radio: </label><input type="radio" name="aceita" /><input type="radio" name="aceita" /> <br />
+        <label>Hidden: </label><input type="hidden" /><br />
+        <label>File: </label><input type="file" /><br />
+        <label>File (multiple): </label><input type="file" multiple /><br />
+        <label>Search: </label><input type="search" /><br />
+        <label>Button (input): </label><input type="submit" value="Enviar" /><br />
+        <label>Button (button): </label><button type="button">Enviar</button>
+    </form>
+    <br />
+
+    <h2>Checkbox e Radio button</h2>
+
+    <form method="post">
+        <h3>Exemplo 1: Opcionais de uma pizza.</h3> 
+
+        <h4>Você selecionou: Pizza de Calabresa.</h4>
+        
+        <p>Quais opcionais você deseja?</p>
+        <!-- 
+        Utilize "opcional[]" para indicar um array 
+
+        Utilize  método post para enviar arrays
+
+        exemplo:
+        $opcional["queijo", "cebola"]
+        -->
+        <input type="checkbox" name="opcional[]" value="queijo"> + queijo <br />
+        <input type="checkbox" name="opcional[]" value="calabresa"> + calabresa <br />
+        <input type="checkbox" name="opcional[]" value="cebola"> + cebola <br />
+        <input type="checkbox" name="opcional[]" value="azeitona"> + azeitona <br />
+
+        <p>Borda recheada?</p>
+        <input type="radio" name="borda" value="sim" />Sim<br />
+        <input type="radio" name="borda" value="nao" />Não<br />
+
+        <p>Bebida</p>
+        <input type="radio" name="bebida" value="suco" />Suco<br />
+        <input type="radio" name="bebida" value="refrigerante" />Refrigerante<br />
+        <input type="radio" name="bebida" value="agua" />Água<br />
+        <input type="radio" name="bebida" value="nenhum" />Nenhum<br />
+
+        <br/>
+
+        <button type="submit">Enviar pedido</button>
+    </form>
+
+    <h2>Formulario de acesso</h2>
+
+    <form onsubmit="alert('Dados enviados!')" method="get">
+        <h3>Acesso ao sistema</h3>
+
+        <label>Nome: </label><input type="text" name="name" /><br />
+        <label>Idade: </label><input type="number" name="age" /><br />
+        <label>Password: </label><input type="password" name="password" /><br />
+
+        <br />
+        <button type="submit">Enviar</button>        
+        <button type="button" onclick="alert('Click!')">Clicável</button>
+        <button type="reset" onclick="alert('Reset!')">Reset</button>
+    </form>
+
+    <h2>Formulario de cadastro</h2>
+
+    <form onsubmit="alert('Dados enviados!')" method="get">
+        <h3>Acesso ao sistema</h3>
+
+        <label>Nome: </label><input type="text" name="name" /><br />
+        <label>Cargo: </label>
+        <!-- multiple-> para multiplas escolhas -->
+        <select name="role">
+            <option selected value="">Selecione o cargo</option>
+            <option value="gerente">Gerente</option>
+            <option value="diretor">Diretor</option>
+            <option value="presidente">Presidente</option>
+            <option value="estagiario">Estagiário</option>
+        </select>
+        <br />
+        <label>Assunto: </label><input type="text" name="subject" /><br />
+        <label>Mensagem: </label>
+        <textarea rows="10" name="message"></textarea><br />
+        <br />
+        <button type="submit">Enviar</button>        
+        <button type="button" onclick="alert('Click!')">Clicável</button>
+        <button type="reset" onclick="alert('Reset!')">Reset</button>
+    </form>    
+</body>
+</html>
